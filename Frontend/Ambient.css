@@ -1,0 +1,64 @@
+/* Loaded after style.css/reader.css on every page, so this wins the
+   cascade: the solid page background moves onto the ambient layer itself,
+   so blobs/motes are visible instead of being painted over by an opaque
+   body background sitting in front of them in the stacking order. */
+body { background: transparent; }
+
+.ambient-layer {
+  position: fixed;
+  inset: -50px; /* Overscan to prevent edges showing during movement */
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--bg, #14110D);
+  transition: transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smooth cursor movement */
+}
+
+.ambient-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.5;
+  will-change: transform;
+}
+
+.ambient-mote {
+  position: absolute;
+  bottom: -10px;
+  width: var(--mote-size, 3px);
+  height: var(--mote-size, 3px);
+  border-radius: 50%;
+  background: var(--gold-strong, #E0BE4F);
+  box-shadow: 0 0 5px 1px rgba(224, 190, 79, 0.55);
+  animation: moteDrift linear infinite;
+  animation-delay: var(--mote-delay, 0s);
+  animation-duration: var(--mote-duration, 26s);
+  opacity: 0;
+}
+
+@keyframes moteDrift {
+  0%   { transform: translateY(0) translateX(0); opacity: 0; }
+  8%   { opacity: var(--mote-opacity, 0.55); }
+  50%  { transform: translateY(-50vh) translateX(var(--mote-drift-x, 12px)); }
+  92%  { opacity: var(--mote-opacity, 0.55); }
+  100% { transform: translateY(-100vh) translateX(0); opacity: 0; }
+}
+
+@keyframes moteTwinkle {
+  0%, 100% { filter: brightness(1); }
+  50%      { filter: brightness(1.8); }
+}
+.ambient-mote { animation-name: moteDrift, moteTwinkle; }
+
+@keyframes blobDriftA {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(5%, 7%) scale(1.08); }
+}
+@keyframes blobDriftB {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(-6%, 4%) scale(0.95); }
+}
+@keyframes blobDriftC {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(4%, -6%) scale(1.05); }
+}

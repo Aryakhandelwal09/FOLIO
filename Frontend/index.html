@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Folio — Your library, streaming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ambient.css">
+</head>
+<body>
+
+<header class="navbar" id="navbar">
+  <div class="navbar__left">
+    <a class="logo" href="index.html">FOLIO</a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="dashboard.html">My shelf</a>
+    </nav>
+  </div>
+  <div class="navbar__right">
+    <button class="icon-btn" id="searchToggle" aria-label="Search books">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M10 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm11 3-5.6-5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <input type="text" id="searchInput" class="search-input" placeholder="Search titles, authors, genres">
+    <span class="logged-in-name" id="loggedInName"></span>
+    <button class="logout-btn" id="logoutBtn">Log out</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__scrim"></div>
+    <div class="hero__content">
+      <p class="hero__eyebrow" id="heroEyebrow">Featured this week</p>
+      <h1 class="hero__title" id="heroTitle">Loading...</h1>
+      <p class="hero__meta" id="heroMeta"></p>
+      <p class="hero__blurb" id="heroBlurb"></p>
+      <div class="hero__actions">
+        <button class="btn btn--primary" id="heroReadBtn">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 4v16l14-8L6 4Z" fill="currentColor"/></svg>
+          Start reading
+        </button>
+        <button class="btn btn--ghost" id="heroInfoBtn">
+          <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          More info
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="shelves" id="shelves"></div>
+</main>
+
+<footer class="footer">
+  <p>Folio — a reading list, arranged like a room you'd want to sit in.</p>
+</footer>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <button class="modal__close" id="modalClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="modal__body" id="modalBody"></div>
+  </div>
+</div>
+
+<script src="api.js"></script>
+<script src="covers.js"></script>
+<script src="ambient.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

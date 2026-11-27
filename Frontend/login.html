@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Folio — Log in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="login.css">
+</head>
+<body class="login-body">
+
+<div class="login-card">
+  <a class="logo login-card__logo" href="index.html">FOLIO</a>
+
+  <div class="login-tabs">
+    <button class="login-tab active" id="loginTab" type="button">Log in</button>
+    <button class="login-tab" id="signupTab" type="button">Sign up</button>
+  </div>
+
+  <form id="authForm" class="login-form">
+    <label class="login-label" for="nameInput">Name</label>
+    <input class="login-input" type="text" id="nameInput" autocomplete="username" required>
+
+    <label class="login-label" for="passwordInput">Password</label>
+    <input class="login-input" type="password" id="passwordInput" autocomplete="current-password" required>
+
+    <p class="login-error" id="loginError"></p>
+
+    <button class="btn btn--primary login-submit" type="submit" id="submitBtn">Log in</button>
+  </form>
+
+  <p class="login-demo-note">
+    Demo accounts: <strong>Alex</strong>, <strong>Priya</strong>, or <strong>Guest</strong> — password <strong>reader123</strong> for all three.
+  </p>
+</div>
+
+<script src="api.js"></script>
+<script src="login.js"></script>
+</body>
+</html>
